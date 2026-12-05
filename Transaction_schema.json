@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "modelVersion": { "type": "integer" },
+    "transactionNumber": { "type": "string" },
+    "touchPointId": { "type": "string" },
+    "isTrainingMode": { "type": "boolean" },
+    "tlog": {
+      "type": "object",
+      "properties": {
+        "receiptId": { "type": "string" },
+        "transactionType": { "type": "string" },
+        "totals": {
+          "type": "object",
+          "properties": {
+            "grossAmount": { "$ref": "#/$defs/money" },
+            "discountAmount": { "$ref": "#/$defs/money" },
+            "netAmount": { "$ref": "#/$defs/money" },
+            "grandAmount": { "$ref": "#/$defs/money" },
+            "itemCount": { "type": "integer" }
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "productId": { "type": "string" },
+              "productName": { "type": "string" },
+              "quantity": {
+                "type": "object",
+                "properties": {
+                  "quantity": { "type": "number" },
+                  "unitOfMeasurement": { "type": "string" }
+                }
+              },
+              "regularUnitPrice": { "$ref": "#/$defs/money" },
+              "extendedAmount": { "$ref": "#/$defs/money" },
+              "actualAmount": { "$ref": "#/$defs/money" },
+              "itemDiscounts": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/discount" }
+              }
+            }
+          }
+        },
+        "transactionDiscounts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/discount" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "money": {
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number" }
+      }
+    },
+    "discount": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "discountType": { "type": "string" },
+        "amount": { "$ref": "#/$defs/money" }
+      }
+    }
+  }
+}

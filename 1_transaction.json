@@ -1,0 +1,45 @@
+{
+  "id": "txn-1001",
+  "modelVersion": 1,
+  "transactionNumber": "1001",
+  "touchPointId": "POS-01",
+  "isTrainingMode": false,
+  "tlog": {
+    "receiptId": "receipt-1001",
+    "transactionType": "Sale",
+    "totals": {
+      "grossAmount": { "amount": 20.00 },
+      "discountAmount": { "amount": 3.00 },
+      "netAmount": { "amount": 17.00 },
+      "grandAmount": { "amount": 17.00 },
+      "itemCount": 2
+    },
+    "items": [
+      {
+        "id": "line-1",
+        "productId": "SKU-001",
+        "productName": "Sample product",
+        "quantity": { "quantity": 2, "unitOfMeasurement": "EA" },
+        "regularUnitPrice": { "amount": 10.00 },
+        "extendedAmount": { "amount": 20.00 },
+        "actualAmount": { "amount": 18.00 },
+        "itemDiscounts": [
+          {
+            "id": "item-discount-1",
+            "name": "Product promotion",
+            "discountType": "Promotion",
+            "amount": { "amount": 2.00 }
+          }
+        ]
+      }
+    ],
+    "transactionDiscounts": [
+      {
+        "id": "transaction-discount-1",
+        "name": "Basket promotion",
+        "discountType": "Promotion",
+        "amount": { "amount": 1.00 }
+      }
+    ]
+  }
+}
