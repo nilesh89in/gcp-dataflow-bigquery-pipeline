@@ -1,0 +1,35 @@
+{
+  "name": "Retail transaction processor",
+  "description": "Streams transaction JSON from Pub/Sub to BigQuery.",
+  "streaming": true,
+  "supportsAtLeastOnce": true,
+  "supportsExactlyOnce": false,
+  "defaultStreamingMode": "AT_LEAST_ONCE",
+  "parameters": [
+    {
+      "name": "subscription",
+      "label": "Pub/Sub subscription",
+      "helpText": "Full subscription resource name.",
+      "regexes": ["^projects/[^/]+/subscriptions/[^/]+$"]
+    },
+    {
+      "name": "factTable",
+      "label": "Fact table",
+      "helpText": "Existing table in PROJECT:DATASET.TABLE format."
+    },
+    {
+      "name": "windowSeconds",
+      "label": "Window duration in seconds",
+      "helpText": "Positive duration; defaults to 15 seconds.",
+      "isOptional": true,
+      "regexes": ["^[1-9][0-9]*$"]
+    },
+    {
+      "name": "backupLocation",
+      "label": "Cloud Storage backup location",
+      "helpText": "Existing bucket and optional prefix, in gs://BUCKET/PREFIX format.",
+      "isOptional": true,
+      "regexes": ["^gs://[^/]+(/.*)?$"]
+    }
+  ]
+}

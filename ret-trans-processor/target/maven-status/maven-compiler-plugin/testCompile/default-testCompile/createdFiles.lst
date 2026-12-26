@@ -1,0 +1,9 @@
+com\ret\trans\TransactionWindowsTest$DescribeWindow.class
+com\ret\trans\TransactionPipelineOptionsTest.class
+com\ret\trans\TransactionMapperTest.class
+com\ret\trans\BackupToStorageTest$CreateCall.class
+com\ret\trans\ParseTransactionsTest.class
+com\ret\trans\WriteFailureTest$CapturingReceiver.class
+com\ret\trans\BackupToStorageTest.class
+com\ret\trans\TransactionWindowsTest.class
+com\ret\trans\WriteFailureTest.class
